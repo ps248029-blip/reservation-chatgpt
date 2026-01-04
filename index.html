@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>予約サイト</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      padding: 40px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    textarea { resize: vertical; }
+    button {
+      margin-top: 25px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #6c757d;
+    }
+    button:hover { opacity: 0.9; }
+    .hidden { display: none; }
+    .box {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>予約フォーム</h1>
+
+  <!-- 入力画面 -->
+  <div id="formArea">
+    <label>お名前</label>
+    <input type="text" id="name">
+
+    <label>メールアドレス</label>
+    <input type="email" id="email">
+
+    <label>予約日</label>
+    <input type="date" id="date">
+
+    <label>時間</label>
+    <select id="time">
+      <option value="">選択してください</option>
+      <option>10:00</option>
+      <option>11:00</option>
+      <option>13:00</option>
+      <option>14:00</option>
+    </select>
+
+    <label>備考</label>
+    <textarea id="memo" rows="3"></textarea>
+
+    <button onclick="confirmReservation()">確認画面へ</button>
+  </div>
+
+  <!-- 確認画面 -->
+  <div id="confirmArea" class="hidden">
+    <h2>内容確認</h2>
+    <div class="box" id="confirmText"></div>
+
+    <button class="secondary" onclick="backToForm()">戻る</button>
+    <button onclick="completeReservation()">予約確定</button>
+  </div>
+
+  <!-- 完了画面 -->
+  <div id="completeArea" class="hidden">
+    <h2>予約完了</h2>
+    <div class="box">
+      ご予約ありがとうございました。<br>
+      確認メールを送信しました（※ダミー）。
+    </div>
+  </div>
+</div>
+
+<script>
+  let data = {};
+
+  function confirmReservation() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const memo = document.getElementById('memo').value;
+
+    if (!name || !email || !date || !time) {
+      alert('必須項目を入力してください');
+      return;
+    }
+
+    data = { name, email, date, time, memo };
+
+    document.getElementById('confirmText').innerHTML =
+      `名前：${name}<br>` +
+      `メール：${email}<br>` +
+      `日時：${date} ${time}<br>` +
+      `備考：${memo || 'なし'}`;
+
+    document.getElementById('formArea').classList.add('hidden');
+    document.getElementById('confirmArea').classList.remove('hidden');
+  }
+
+  function backToForm() {
+    document.getElementById('confirmArea').classList.add('hidden');
+    document.getElementById('formArea').classList.remove('hidden');
+  }
+
+  function completeReservation() {
+    document.getElementById('confirmArea').classList.add('hidden');
+    document.getElementById('completeArea').classList.remove('hidden');
+    console.log('予約データ', data);
+  }
+</script>
+</body>
+</html>
